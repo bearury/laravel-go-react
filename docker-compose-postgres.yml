@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: laravel_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: laravel-user
+      POSTGRES_PASSWORD: qwerty!
+      POSTGRES_DB: laravel-db
+    ports:
+      - "5440:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
