@@ -1,5 +1,4 @@
-import {Link} from "@inertiajs/react";
-
+import {Link} from '@inertiajs/react';
 
 export default function NotFound() {
     return (

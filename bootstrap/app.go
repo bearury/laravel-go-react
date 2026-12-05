@@ -15,6 +15,7 @@ import (
 	"app/database/seeders"
 	"app/jobs"
 	"app/listeners"
+	"app/middleware/jwtauth"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -30,7 +31,7 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
-			m.Web.Append(auth.Session[models.User]{})
+			m.Web.Append(jwtauth.Authenticate{})
 
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
@@ -54,8 +55,14 @@ func Options() laravel.Options {
 }
 
 func share(r *web.Request) (inertia.Props, error) {
-	return inertia.Props{
+	props := inertia.Props{
 		"name":   config.From(r).App.Name,
 		"status": r.Session().Get("status"),
-	}, nil
+	}
+
+	if auth.ID(r) != "" {
+		props["auth.user"] = models.CurrentUser(r)
+	}
+
+	return props, nil
 }
