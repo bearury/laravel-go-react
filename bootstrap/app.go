@@ -32,7 +32,6 @@ func Options() laravel.Options {
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(jwtauth.Authenticate{})
-
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
 				ErrorPage: "Error",

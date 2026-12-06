@@ -1,6 +1,8 @@
 package routes
 
 import (
+	"app/handlers/todo"
+
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
 
@@ -20,8 +22,16 @@ func Web(route *routing.Router, cfg *config.Config) {
 	guest.Post("/signup", signup.Store)
 
 	route.Get("/", home.Show).Name("home")
+	route.Get("/todos", todo.Show).Name("todo")
+	route.Post("/todos", todo.Store)
 
 	route.Post("/logout", signout.Destroy).Name("logout")
+
+	// --- API-маршруты (JSON) ---
+	//route.Prefix("/api").Group(func(api *routing.Router) {
+	//	apiGuest := api.Without(jwtauth.Authenticate{})
+	//	apiGuest.Post("/todos", todo.Store).Name("api.todos")
+	//})
 
 	route.Fallback(notFound.Show)
 }
